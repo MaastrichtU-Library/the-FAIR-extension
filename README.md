@@ -1,6 +1,6 @@
 # the FAIR extension
 
-[![fair-software.eu](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B-yellow)](https://fair-software.eu)
+[![fair-software.eu](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B%20%20%E2%97%8F%20%20%E2%97%8B-orange)](https://fair-software.eu)
 
 <p align="center">
 <img src="https://github.com/MaastrichtU-Library/the-FAIR-extension/blob/main/img/theFAIRextensionLogo.png" alt="logo" class="center" style="width: 50%; height: 50%"/>
@@ -9,20 +9,28 @@
 "The FAIR extension" is an open-source web browser extension that allows researchers to do FAIR metrics evaluations directly to the web source. 👩🏻‍💻🚦<br>
 
 ---
+## What's new in v2
+
+The old version used the FAIR enough API, which stopped working 😢. v2 talks to the [OSTrails FAIR Core tests](https://tools.ostrails.eu/champion/) instead, a free and open service built by the people behind the FAIR Maturity Indicators.
+
+- Results open in a side panel, not a popup. You can close it and the tests keep running.
+- The extension no longer touches the page. It only reads it when you click the icon.
+- You see every test: passed, failed, or "couldn't tell", with the log behind each one.
+- Scores are per letter (F, A, I, R) and overall.
+
+Scores won't match the old ones. Different tests, same spirit.
+
+---
 ## Quickstart for Users
 ### To run the extension as a user:<br>
 1. Go to the [Google Chrome Store](https://chrome.google.com/webstore/detail/the-fair-extension/pjmiddoifhbhbfcppdbmaigdeoiochdg) and add the extension to your browser.<br>
-2. Navigate to the webpage you want to evaluate.<br>
-3. Activate the extension by clicking on its icon.<br>
-4. The extension will detect and highlight DOIs on the webpage. Click "Evaluate" next to a DOI to assess it.<br>
-5. Open the extension popup by clicking its icon on the top-right of your browser to see the evaluation results.<br>
+2. Navigate to a page that shows a DOI, e.g. a dataset on Zenodo or an article page.<br>
+3. Click the extension icon. The side panel opens and lists the DOIs it found. If the page itself is about one DOI, it's tagged "this page".<br>
+4. Pick a DOI and wait for the results.<br>
 
-__Note:__ The evaluation process takes 2 to 5 seconds, depending on the website. ⚠️
+__Note:__ An evaluation runs 21 tests and takes 20 to 60 seconds, sometimes a few minutes for slow repositories ⏳. Results are kept for 24 hours.
 
-__Warning:__ When the extension is active, it can mess with some websites (e.g. YouTube). This is a known bug, and we'll solve it soon.
-A workaround is to select "On click" access. This config indicates that the extension should only work when you click it, not "all the time."
-
-**👉🏼 [chrome://extensions/](chrome://extensions/) > Details > Site access > On click**
+__Note:__ It only works on pages with a DOI. On any other page the panel tells you there's nothing to evaluate.
 
 **Try the extension with some of the following examples:**
 
@@ -30,29 +38,31 @@ A workaround is to select "On click" access. This config indicates that the exte
 - Zenodo RDFLib library: [doi.org/10.5281/zenodo.1486394](https://doi.org/10.5281/zenodo.1486394)  
 - Wikidata DOI publication: [doi.org/10.1016/J.JBI.2019.103292](https://doi.org/10.1016/J.JBI.2019.103292)  
 - Dataverse NL dataset: [doi.org/10.34894/Q80QUE](https://doi.org/10.34894/Q80QUE)  
-- FAIR Data Point dataset: [w3id.org/ejp-rd/fairdatapoints/wp13/dataset/c5414323-eab1-483f-a883-77951f246972](https://w3id.org/ejp-rd/fairdatapoints/wp13/dataset/c5414323-eab1-483f-a883-77951f246972)  
 - Pangea dataset: [doi.org/10.1594/PANGAEA.908011](https://doi.org/10.1594/PANGAEA.908011)  
 - Bio2RDF publication: [doi.org/10.1016/j.jbi.2008.03.004](https://doi.org/10.1016/j.jbi.2008.03.004)  
-- Kaggle dataset: [www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge)  
 - NeuroDKG publication: [doi.org/10.5281/zenodo.5541440](https://doi.org/10.5281/zenodo.5541440)  
-- Human Protein Atlas page: [proteinatlas.org/ENSG00000084110-HAL](https://www.proteinatlas.org/ENSG00000084110-HAL)  
-- ORCID profile: [orcid.org/0000-0002-1501-1082](https://orcid.org/0000-0002-1501-1082)  
 
 ---
 ## Quickstart for Developers
 
+You need [Node.js](https://nodejs.org/) 20 or newer.
+
 ### To edit the project:<br>
-1. Download the project as a Zip folder.<br>
-2. Extract the folder.<br>
-3. Open the project in a code editor such as Visual Studio Code.<br>
+1. Clone the repo and run `npm install`.<br>
+2. Run `npm run build` (or `npm run watch` while you work). This compiles `src/` into `extension/js/`.<br>
+3. In Chrome go to **chrome://extensions/**, turn on Developer mode, click "Load unpacked" and pick the `extension/` folder.<br>
+4. Run `npm test` for the unit tests.<br>
+
+To publish, build and zip the contents of `extension/`.
 
 ### Working files:
- - **Manifest.json**: Controls the structure of the extension, from essential elements like the title to complex features such as permissions and workflows.<br>
- - **background.js**: Acts as a medium between the extension's files, maintaining communication between content scripts and popup JSON files. It also handles redirection to the DOI.<br>
- - **popup.js**: Triggered by index.html. It modifies the user's view of the popup, including the DOI evaluation. This file also controls the communication between the extension and the FAIR-enough API.<br>
- - **index.html**: The front end of the Chrome extension's popup. You can edit the style of the extension in this file.<br>
- - **contentScript.js**: Triggered when the extension is given access. It injects scripts into the website to highlight text, detects DOIs in the webpage, injects code to highlight them and adds buttons next to them, and sends the indicated DOI to background.js for evaluation.<br>
-
+ - **extension/manifest.json**: Name, permissions and entry points. The extension only asks for the current tab (when you click the icon) and for `tests.ostrails.eu`.<br>
+ - **src/background.ts**: Reads the DOIs from the page when you click the icon and runs the evaluations. Results go to `chrome.storage`.<br>
+ - **src/sidepanel.ts**, **extension/sidepanel.html**, **extension/sidepanel.css**: The side panel. It only reads storage and draws.<br>
+ - **src/lib/profile.ts**: The list of tests and which FAIR letter they belong to. Change this to change what gets tested.<br>
+ - **src/lib/ostrails.ts**: Calls the OSTrails tests, one request per test, with a retry.<br>
+ - **src/lib/doi.ts**: Finds DOIs in the page text, links, meta tags and JSON-LD.<br>
+ - **src/lib/score.ts**: The scoring. "Couldn't tell" counts as not passed, tests that didn't run are left out.<br>
 ---
 ## Use Cases  
 
@@ -66,15 +76,17 @@ A workaround is to select "On click" access. This config indicates that the exte
 
 The scientific community’s efforts have increased regarding evaluating the FAIRness of research Digital Objects such as publications, datasets, or research software. However, this requires a steep learning curve for the average researcher when learning the FAIR evaluation frameworks, disengaging some.
 
-This project aims to use technology close this gap and make this process more accessible by bringing the FAIR evaluation to the researcher’s profiles. “The FAIR extension” is an open-source, user-friendly web browser extension allowing researchers to do FAIRness evaluations directly from scholarly aggregators such as PURE, Google Scholar, or ResearchGate without additional knowledge. The browser extension follows the FAIR metrics group specification, building on top of the community-accepted FAIR evaluators’ APIs. 
+This project aims to use technology close this gap and make this process more accessible by bringing the FAIR evaluation to the researcher’s profiles. “The FAIR extension” is an open-source, user-friendly web browser extension allowing researchers to do FAIRness evaluations directly from scholarly aggregators such as PURE, Google Scholar, or ResearchGate without additional knowledge. The browser extension follows the FAIR metrics group specification, building on top of the community-accepted FAIR evaluators’ APIs. 
 
 We aim to demonstrate that low-entry-level tools can bridge the gap between the researcher and the FAIR metrics. e.g. A data steward recommending FAIR sources or a researcher evaluating all FAIR metrics directly on scholarly profiles.
 
 The development of this extension is made possible thanks to the [Netherlands eScience Center fellowship grant 2022-2023](https://www.esciencecenter.nl/fellowship-programme/)
 
+The FAIR tests are run by OSTrails through the [FAIR Champion](https://github.com/OSTrails/FAIR-Champion) and [FAIR Core tests](https://github.com/wilkinsonlab/FAIR-Core-Tests). Thanks to them for keeping it open 🙏🏼
+
 ### - Contact
 
-If there is an issue, please open one at [Issues](https://github.com/MaastrichtU-Library/the-FAIR-extension/issues). Else, contact directly at [p.hernandezserrano@maastrichtuniversity.nl](p.hernandezserrano@maastrichtuniversity.nl)
+If there is an issue, please open one at [Issues](https://github.com/MaastrichtU-Library/the-FAIR-extension/issues). Else, contact the maintainer directly at [pedrohserrano@me.com](mailto:pedrohserrano@me.com).
 
 ### - Research Software Quality Checklist
 
@@ -90,7 +102,7 @@ Following the Software Sustainability Institute’s software evaluation approach
 
 ### - Licence
 
-Copyright (c) 2022 Maastricht University Library
+Copyright (c) 2022-2026 Maastricht University Library
 
 [The code contained in this Github repository](https://github.com/MaastrichtU-Library/the-FAIR-extension) is free software: you can redistribute it and modify it under the terms of the [Apache 2.0 License](https://opensource.org/licenses/Apache-2.0) compatible with many copyleft licenses such as the GNU General Public License.
 

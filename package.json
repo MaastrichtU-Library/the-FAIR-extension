@@ -1,10 +1,13 @@
 {
   "name": "the-fair-extension",
-  "version": "1.1.0",
-  "description": "an open-source web browser extension that allows researchers to do FAIR metrics evaluations directly to the web source",
-  "main": "background.js",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser extension to evaluate the FAIRness of research objects with a DOI",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "test": "vitest run"
   },
   "repository": {
     "type": "git",
@@ -14,10 +17,19 @@
     "chrome-extension",
     "FAIR"
   ],
-  "author": "Pedro V Hernandez Serrano, Ali Alsaeedi, Faruk Diblen",
+  "author": "Pedro V Hernandez Serrano <pedrohserrano@me.com>",
+  "contributors": [
+    "Ali Alsaeedi",
+    "Faruk Diblen"
+  ],
   "license": "Apache-2.0",
   "bugs": {
     "url": "https://github.com/MaastrichtU-Library/the-FAIR-extension/issues"
   },
-  "homepage": "https://github.com/MaastrichtU-Library/the-FAIR-extension#readme"
+  "homepage": "https://github.com/MaastrichtU-Library/the-FAIR-extension#readme",
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
 }
