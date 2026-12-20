@@ -11,7 +11,9 @@ import { SCAN_KEY, SELECTED_KEY, evalKey, type Evaluation, type Message, type Sc
 
 const pageEl = document.getElementById('page') as HTMLElement;
 const resultEl = document.getElementById('result') as HTMLElement;
+const moreEl = document.getElementById('more') as HTMLElement;
 
+let moreOpen = false;
 let scan: Scan | undefined;
 let selected: string | undefined;
 let evaluation: Evaluation | undefined;
@@ -90,18 +92,37 @@ function renderPage(): void {
     const mentioned = scan.dois.filter((d) => !d.landing);
     if (own.length) {
       parts.push(el('h2', {}, 'This page'), doiList(own, true));
-    }
-    if (mentioned.length) {
+    } else if (mentioned.length) {
+      // No DOI of its own, so the mentioned ones are the main choice.
       parts.push(
-        el('h2', { class: own.length ? 'minor' : '' }, `${own.length ? 'Also mentioned' : 'DOIs mentioned'} on this page (${mentioned.length})`),
+        el('h2', {}, `DOIs mentioned on this page (${mentioned.length})`),
+        el('p', { class: 'hint' }, "This page isn't a DOI record itself, but it mentions these. Pick one to evaluate."),
+        doiList(mentioned, false),
       );
-      if (!own.length) {
-        parts.push(el('p', { class: 'hint' }, "This page isn't a DOI record itself, but it mentions these. Pick one to evaluate."));
-      }
-      parts.push(doiList(mentioned, false));
     }
   }
   pageEl.replaceChildren(...parts);
+  renderMore();
+}
+
+// When the page has its own DOI, the DOIs it only mentions go in a collapsed
+// section below the results, out of the way.
+function renderMore(): void {
+  const hasOwn = !!scan?.dois.some((d) => d.landing);
+  const mentioned = scan?.status === 'ok' ? scan.dois.filter((d) => !d.landing) : [];
+  if (!hasOwn || !mentioned.length) {
+    moreEl.replaceChildren();
+    return;
+  }
+  const box = el(
+    'details',
+    { class: 'more' },
+    el('summary', {}, `Also mentioned on this page (${mentioned.length})`),
+    doiList(mentioned, false),
+  );
+  box.open = moreOpen || mentioned.some((d) => d.doi === selected);
+  box.addEventListener('toggle', () => (moreOpen = box.open));
+  moreEl.replaceChildren(box);
 }
 
 function doiList(dois: { doi: string }[], own: boolean): HTMLElement {
@@ -116,7 +137,11 @@ function doiList(dois: { doi: string }[], own: boolean): HTMLElement {
     } else {
       btn.append(el('span', {}, d.doi));
     }
-    btn.addEventListener('click', () => pick(d.doi));
+    btn.addEventListener('click', () => {
+      pick(d.doi);
+      // Picked from the list at the bottom: go back up to where the results are.
+      if (moreEl.contains(btn)) window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     list.append(el('li', {}, btn));
   }
   return list;

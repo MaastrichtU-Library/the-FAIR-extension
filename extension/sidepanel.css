@@ -39,7 +39,11 @@ header img { height: 28px; }
 }
 .doi:hover { border-color: var(--blue); }
 .doi.selected { border-color: var(--blue); background: #eaf6fc; }
-h2.minor { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 18px; }
+/* Collapsed list of DOIs the page only mentions, below the results */
+.more { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; }
+.more summary { padding: 8px 10px; cursor: pointer; font-weight: 600; color: var(--muted); background: var(--soft); }
+.more[open] summary { border-bottom: 1px solid var(--line); }
+.more .dois { padding: 8px; }
 
 /* The page's own DOI: bigger, with the page title, so it's clear what gets evaluated */
 .dois.own .doi { padding: 12px; border: 2px solid var(--orange); }
