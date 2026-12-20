@@ -63,9 +63,6 @@ To publish, build and zip the contents of `extension/`.
  - **src/lib/ostrails.ts**: Calls the OSTrails tests, one request per test, with a retry.<br>
  - **src/lib/doi.ts**: Finds DOIs in the page text, links, meta tags and JSON-LD.<br>
  - **src/lib/score.ts**: The scoring. "Couldn't tell" counts as not passed, tests that didn't run are left out.<br>
-
-[FAIR_ASSESSMENT_RESEARCH.md](FAIR_ASSESSMENT_RESEARCH.md) has the background on why we picked OSTrails and what else is out there.
-
 ---
 ## Use Cases  
 
@@ -89,7 +86,7 @@ The FAIR tests are run by OSTrails through the [FAIR Champion](https://github.co
 
 ### - Contact
 
-If there is an issue, please open one at [Issues](https://github.com/MaastrichtU-Library/the-FAIR-extension/issues). Else, contact the maintainer directly at [pedrohserrano@me.com](mailto:pedrohserrano@me.com). For anything about the project itself, [Maastricht University Library](https://library.maastrichtuniversity.nl/) is the copyright holder.
+If there is an issue, please open one at [Issues](https://github.com/MaastrichtU-Library/the-FAIR-extension/issues). Else, contact the maintainer directly at [pedrohserrano@me.com](mailto:pedrohserrano@me.com).
 
 ### - Research Software Quality Checklist
 

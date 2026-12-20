@@ -2,6 +2,9 @@
 extension/js/
 the-fair-extension-*.zip
 
+# Local notes
+FAIR_ASSESSMENT_RESEARCH.md
+
 # Logs
 logs
 *.log
