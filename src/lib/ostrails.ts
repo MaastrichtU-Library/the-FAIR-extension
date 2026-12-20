@@ -14,9 +14,12 @@ export interface TestOutcome {
   log: string;
 }
 
-// What we send as resource_identifier for a DOI.
+// What we send as resource_identifier for a DOI. We send the doi.org link, not
+// the bare DOI. Compared on 3 DOIs (Dec 2026): the link was faster overall and
+// passes F3 (metadata holds its own identifier, which repositories write as a
+// link). The bare DOI only did better on A2, where the link gives "couldn't tell".
 export function toGuid(doi: string): string {
-  return doi;
+  return 'https://doi.org/' + doi;
 }
 
 // Find the ftr:TestResult node in the JSON-LD and read its verdict.
