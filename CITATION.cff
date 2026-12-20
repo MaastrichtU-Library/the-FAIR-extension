@@ -9,7 +9,7 @@ message: >-
 type: software
 authors:
   - family-names: Hernandez Serrano
-    email: p.hernandezserrano@maastrichtuniversity.nl
+    email: pedrohserrano@me.com
     affiliation: Maastricht University
     orcid: 'https://orcid.org/0000-0002-4646-4666'
     given-names: Pedro V
@@ -42,6 +42,5 @@ keywords:
   - FAIR data
   - FAIR digital objects
 license: Apache-2.0
-commit: eedd3ef6ac939bb2f2904a6ecd6e8e946bf37d52
-version: 1.0.0
-date-released: '2022-10-24'
+version: 2.0.0
+date-released: '2026-12-20'
