@@ -1,0 +1,97 @@
+/* Copyright 2022-2026 Maastricht University Library. SPDX-License-Identifier: Apache-2.0 */
+
+:root {
+  --orange: #ea512a;
+  --blue: #20a5db;
+  --text: #1f2328;
+  --muted: #5f6670;
+  --line: #e3e6ea;
+  --soft: #f5f7f9;
+  --pass: #1a7f37;
+  --fail: #c62828;
+  --maybe: #9a6700;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+}
+
+body { margin: 0; padding: 0 14px 14px; }
+a { color: var(--blue); }
+h1 { font-size: 16px; margin: 0; }
+h2 { font-size: 15px; margin: 14px 0 6px; overflow-wrap: anywhere; }
+h3 { font-size: 14px; margin: 0; display: flex; align-items: center; gap: 8px; }
+p { margin: 6px 0; }
+.hint { color: var(--muted); font-size: 13px; }
+.notice { background: #fff4e5; border-left: 3px solid var(--orange); padding: 6px 10px; font-size: 13px; }
+
+header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 0; border-bottom: 3px solid var(--orange);
+}
+header img { height: 28px; }
+
+/* DOI list */
+.dois { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.doi {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: #fff; color: var(--text); font: inherit; text-align: left; cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.doi:hover { border-color: var(--blue); }
+.doi.selected { border-color: var(--blue); background: #eaf6fc; }
+.badge { flex: none; font-size: 11px; color: #fff; background: var(--orange); border-radius: 10px; padding: 1px 7px; }
+
+#result { margin-top: 16px; border-top: 1px solid var(--line); }
+
+/* Running state */
+.running { background: var(--soft); border-radius: 6px; padding: 10px 12px; margin: 8px 0; }
+.running progress { width: 100%; accent-color: var(--blue); }
+.spinner {
+  float: right; width: 18px; height: 18px; border-radius: 50%;
+  border: 3px solid var(--line); border-top-color: var(--blue);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
+/* Summary */
+.summary { display: flex; align-items: center; gap: 14px; margin: 10px 0; }
+.ring {
+  --size: 64px;
+  flex: none; width: var(--size); height: var(--size); border-radius: 50%;
+  display: grid; place-items: center; font-weight: 600;
+  background:
+    radial-gradient(closest-side, #fff 78%, transparent 80%),
+    conic-gradient(var(--blue) calc(var(--value) * 1%), var(--line) 0);
+}
+button.link { border: 0; background: none; padding: 0; color: var(--blue); font: inherit; cursor: pointer; text-decoration: underline; }
+
+/* Letter cards */
+.card { border: 1px solid var(--line); border-radius: 6px; margin: 10px 0; overflow: hidden; }
+.card h3 { padding: 8px 10px; background: var(--soft); }
+.letter {
+  width: 22px; height: 22px; border-radius: 4px; display: grid; place-items: center;
+  color: #fff; background: var(--blue); font-size: 13px;
+}
+.card.F .letter, .card.I .letter { background: var(--orange); }
+.count { margin-left: auto; color: var(--muted); font-weight: normal; }
+
+.tests { list-style: none; margin: 0; padding: 0; }
+.tests li { border-top: 1px solid var(--line); }
+.tests summary, .tests .row { display: flex; align-items: baseline; gap: 8px; padding: 6px 10px; }
+.tests summary { cursor: pointer; list-style: none; }
+.tests summary::-webkit-details-marker { display: none; }
+.tests summary:hover { background: var(--soft); }
+.label { flex: 1; }
+.principle { color: var(--muted); font-size: 12px; }
+.icon { width: 14px; text-align: center; font-weight: 700; }
+.icon.pass { color: var(--pass); }
+.icon.fail { color: var(--fail); }
+.icon.indeterminate, .icon.error { color: var(--maybe); }
+.icon.pending { color: var(--muted); }
+pre {
+  margin: 0; padding: 8px 10px; max-height: 200px; overflow: auto;
+  background: var(--soft); font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+footer { margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
