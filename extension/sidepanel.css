@@ -45,7 +45,9 @@ header img { height: 28px; }
 
 /* Running state */
 .running { background: var(--soft); border-radius: 6px; padding: 10px 12px; margin: 8px 0; }
-.running progress { width: 100%; accent-color: var(--blue); }
+.running progress { width: 100%; height: 6px; border: 0; border-radius: 3px; appearance: none; background: var(--line); }
+.running progress::-webkit-progress-bar { background: var(--line); border-radius: 3px; }
+.running progress::-webkit-progress-value { background: var(--blue); border-radius: 3px; }
 .spinner {
   float: right; width: 18px; height: 18px; border-radius: 50%;
   border: 3px solid var(--line); border-top-color: var(--blue);
