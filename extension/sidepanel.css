@@ -39,7 +39,24 @@ header img { height: 28px; }
 }
 .doi:hover { border-color: var(--blue); }
 .doi.selected { border-color: var(--blue); background: #eaf6fc; }
-.badge { flex: none; font-size: 11px; color: #fff; background: var(--orange); border-radius: 10px; padding: 1px 7px; }
+h2.minor { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 18px; }
+
+/* The page's own DOI: bigger, with the page title, so it's clear what gets evaluated */
+.dois.own .doi { padding: 12px; border: 2px solid var(--orange); }
+.dois.own .doi.selected { background: #fff4ef; }
+.what { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.what strong { font-size: 15px; }
+.what small { color: var(--muted); font-size: 12px; }
+.go {
+  flex: none; font-size: 12px; font-weight: 600; color: #fff;
+  background: var(--orange); border-radius: 12px; padding: 3px 10px;
+}
+
+.context {
+  margin: 12px 0 0; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--orange);
+}
+h2.target { margin-top: 2px; }
 
 #result { margin-top: 16px; border-top: 1px solid var(--line); }
 

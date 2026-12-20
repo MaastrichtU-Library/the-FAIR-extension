@@ -84,19 +84,42 @@ function renderPage(): void {
       ),
     );
   } else {
-    const n = scan.dois.length;
-    parts.push(el('h2', {}, n === 1 ? 'DOI on this page' : `${n} DOIs on this page`));
-    if (!selected) parts.push(el('p', { class: 'hint' }, 'Pick one to evaluate.'));
-    const list = el('ul', { class: 'dois' });
-    for (const d of scan.dois) {
-      const btn = el('button', { type: 'button', class: d.doi === selected ? 'doi selected' : 'doi' }, el('span', {}, d.doi));
-      if (d.landing) btn.append(el('span', { class: 'badge' }, 'this page'));
-      btn.addEventListener('click', () => pick(d.doi));
-      list.append(el('li', {}, btn));
+    // The page's own DOI (a landing page) comes first and bigger, so it's clear
+    // what "this page" is. DOIs that are only mentioned (references etc.) go below.
+    const own = scan.dois.filter((d) => d.landing);
+    const mentioned = scan.dois.filter((d) => !d.landing);
+    if (own.length) {
+      parts.push(el('h2', {}, 'This page'), doiList(own, true));
     }
-    parts.push(list);
+    if (mentioned.length) {
+      parts.push(
+        el('h2', { class: own.length ? 'minor' : '' }, `${own.length ? 'Also mentioned' : 'DOIs mentioned'} on this page (${mentioned.length})`),
+      );
+      if (!own.length) {
+        parts.push(el('p', { class: 'hint' }, "This page isn't a DOI record itself, but it mentions these. Pick one to evaluate."));
+      }
+      parts.push(doiList(mentioned, false));
+    }
   }
   pageEl.replaceChildren(...parts);
+}
+
+function doiList(dois: { doi: string }[], own: boolean): HTMLElement {
+  const list = el('ul', { class: own ? 'dois own' : 'dois' });
+  for (const d of dois) {
+    const btn = el('button', { type: 'button', class: d.doi === selected ? 'doi selected' : 'doi' });
+    if (own) {
+      btn.append(
+        el('span', { class: 'what' }, el('strong', {}, d.doi), el('small', {}, scan?.title || scan?.url || '')),
+        el('span', { class: 'go' }, d.doi === selected ? 'Selected' : 'Evaluate'),
+      );
+    } else {
+      btn.append(el('span', {}, d.doi));
+    }
+    btn.addEventListener('click', () => pick(d.doi));
+    list.append(el('li', {}, btn));
+  }
+  return list;
 }
 
 function renderResult(): void {
@@ -107,8 +130,10 @@ function renderResult(): void {
   resultEl.hidden = false;
   const doi = selected;
   const e = evaluation;
+  const isOwn = scan?.dois.some((d) => d.doi === doi && d.landing);
   const parts: Node[] = [
-    el('h2', {}, el('a', { href: 'https://doi.org/' + doi, target: '_blank', rel: 'noopener' }, doi)),
+    el('p', { class: 'context' }, isOwn ? 'Evaluating this page' : 'Evaluating a DOI mentioned on this page'),
+    el('h2', { class: 'target' }, el('a', { href: 'https://doi.org/' + doi, target: '_blank', rel: 'noopener' }, doi)),
   ];
 
   if (!e) {
