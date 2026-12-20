@@ -1,3 +1,7 @@
+# Compiled extension code (npm run build)
+extension/js/
+the-fair-extension-*.zip
+
 # Logs
 logs
 *.log
