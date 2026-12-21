@@ -6,6 +6,8 @@
 
 "The FAIR extension" is an open-source web browser extension that allows researchers to do FAIR metrics evaluations directly to the web source. 👩🏻‍💻🚦<br>
 
+👉🏼 **Step by step guide: [maastrichtu-library.github.io/the-FAIR-extension](https://maastrichtu-library.github.io/the-FAIR-extension/)**
+
 ---
 ## What's new in v2
 
@@ -23,8 +25,10 @@ Scores won't match the old ones. Different tests, same spirit.
 ### To run the extension as a user:<br>
 1. Go to the [Google Chrome Store](https://chrome.google.com/webstore/detail/the-fair-extension/pjmiddoifhbhbfcppdbmaigdeoiochdg) and add the extension to your browser.<br>
 2. Navigate to a page that shows a DOI, e.g. a dataset on Zenodo or an article page.<br>
-3. Click the extension icon. The side panel opens and lists the DOIs it found. If the page itself is about one DOI, it's tagged "this page".<br>
-4. Pick a DOI and wait for the results.<br>
+3. Click the extension icon. The side panel opens. If the page is about one DOI (a dataset or article page), it shows up on top under "This page". Other DOIs the page mentions are in a list below.<br>
+4. Click "Evaluate" and wait for the results.<br>
+
+<img src="img/screenshot-pangaea.png" alt="The FAIR extension side panel next to a PANGAEA dataset" width="80%"/>
 
 __Note:__ An evaluation runs 21 tests and takes 20 to 60 seconds, sometimes a few minutes for slow repositories ⏳. Results are kept for 24 hours.
 
