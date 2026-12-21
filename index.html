@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>the FAIR extension</title>
+  <meta name="description" content="A Chrome extension to check how FAIR a dataset, article or software record is, right from the page that shows its DOI.">
+  <link rel="icon" href="img/icon48.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/icon48.png" alt=""> the FAIR extension</a>
+      <nav>
+        <a href="#steps">How to use it</a>
+        <a href="#faq">Good to know</a>
+        <a href="https://github.com/MaastrichtU-Library/the-FAIR-extension">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <img class="logo" src="img/logo.png" alt="the FAIR extension logo">
+      <h1>How FAIR is this dataset? 🚦</h1>
+      <p class="lead">A free, open-source Chrome extension that checks how Findable, Accessible, Interoperable and Reusable a research object is, right from the page that shows its DOI. No account, no forms.</p>
+      <p><a class="button" href="https://chrome.google.com/webstore/detail/the-fair-extension/pjmiddoifhbhbfcppdbmaigdeoiochdg">Add to Chrome</a></p>
+      <img class="shot" src="img/screenshot-pangaea.png" alt="The FAIR extension side panel showing results next to a PANGAEA dataset page" width="1280" height="800">
+    </section>
+
+    <section id="steps" class="wrap">
+      <h2>How to use it, step by step</h2>
+
+      <ol class="steps">
+        <li>
+          <h3>Install it</h3>
+          <p>Go to the <a href="https://chrome.google.com/webstore/detail/the-fair-extension/pjmiddoifhbhbfcppdbmaigdeoiochdg">Chrome Web Store</a> and click <b>Add to Chrome</b>.</p>
+          <p>Then pin it so you can find it: click the puzzle piece 🧩 at the top right of Chrome and click the pin next to "the FAIR extension".</p>
+        </li>
+        <li>
+          <h3>Open a page with a DOI</h3>
+          <p>A DOI looks like <code>10.5281/zenodo.1486394</code>. You find them on dataset pages (Zenodo, PANGAEA, Dataverse…), article pages and software records.</p>
+          <p>No page in mind? Try one of the <a href="#examples">examples below</a>.</p>
+        </li>
+        <li>
+          <h3>Click the extension icon</h3>
+          <p>A side panel opens on the right. If the page is about one DOI, you'll see it on top under <b>This page</b>, with the page title so you know what you're evaluating.</p>
+          <p>If the page only mentions DOIs (a list of references, a search result), the panel lists those and you pick one.</p>
+        </li>
+        <li>
+          <h3>Click "Evaluate" and wait a bit ⏳</h3>
+          <p>The extension runs 21 FAIR tests. This takes <b>20 to 60 seconds</b>, sometimes a few minutes for slow repositories. A progress bar shows how many tests are done.</p>
+          <p>You can close the panel or keep browsing, the tests keep running. Open the panel again to see the results.</p>
+        </li>
+        <li>
+          <h3>Read the results</h3>
+          <p>You get an overall score and one card per FAIR letter. Each test shows:</p>
+          <ul class="legend">
+            <li><span class="pass">✓</span> passed</li>
+            <li><span class="fail">✗</span> failed</li>
+            <li><span class="maybe">?</span> the test couldn't tell</li>
+            <li><span class="maybe">!</span> the test didn't run (the test service didn't answer)</li>
+          </ul>
+          <p>Click a test to see its log, the details of what was checked. "Couldn't tell" counts as not passed. Tests that didn't run are left out of the score.</p>
+        </li>
+        <li>
+          <h3>Check other DOIs on the same page</h3>
+          <p>Below the results there's a list called <b>Also mentioned on this page</b>. Open it and click any DOI to evaluate that one too.</p>
+        </li>
+      </ol>
+
+      <img class="shot" src="img/screenshot-dataversenl.png" alt="The FAIR extension results for a DataverseNL dataset" width="1280" height="800" loading="lazy">
+    </section>
+
+    <section id="examples" class="wrap">
+      <h2>Try it on these</h2>
+      <ul class="examples">
+        <li><a href="https://doi.org/10.1594/PANGAEA.908011">PANGAEA dataset</a> <code>10.1594/PANGAEA.908011</code></li>
+        <li><a href="https://doi.org/10.34894/Q80QUE">DataverseNL dataset</a> <code>10.34894/Q80QUE</code></li>
+        <li><a href="https://doi.org/10.5281/zenodo.1486394">Zenodo, RDFLib library</a> <code>10.5281/zenodo.1486394</code></li>
+        <li><a href="https://doi.org/10.1038/sdata.2016.18">The FAIR principles paper</a> <code>10.1038/sdata.2016.18</code></li>
+        <li><a href="https://doi.org/10.5281/zenodo.5541440">NeuroDKG publication</a> <code>10.5281/zenodo.5541440</code></li>
+      </ul>
+    </section>
+
+    <section id="faq" class="wrap">
+      <h2>Good to know</h2>
+      <dl class="faq">
+        <dt>It says "No DOI on this page"</dt>
+        <dd>The extension only works on pages that show a DOI. Open the page of a dataset, article or software record and click the icon again.</dd>
+
+        <dt>It says I moved to another page</dt>
+        <dd>The panel shows the page where you last clicked the icon. Click the icon again on the new page.</dd>
+
+        <dt>Who runs the tests?</dt>
+        <dd>The <a href="https://tools.ostrails.eu/champion/">OSTrails FAIR Core tests</a>, a free and open service built by the people behind the FAIR Maturity Indicators. We don't build yet another FAIR framework, we use theirs.</dd>
+
+        <dt>What gets sent, and where?</dt>
+        <dd>Only the DOI you choose to evaluate, to <code>tests.ostrails.eu</code>. The page is read in your browser and nothing else leaves it. Results stay in your browser for 24 hours. No account, no tracking. See the <a href="https://github.com/MaastrichtU-Library/the-FAIR-extension/blob/main/disclaimer.md">privacy disclaimer</a>.</dd>
+
+        <dt>My scores are different from before</dt>
+        <dd>Version 1 used the FAIR enough API, which stopped working. Version 2 uses different tests, so scores won't match. Same spirit though.</dd>
+
+        <dt>Something isn't working</dt>
+        <dd>Open an <a href="https://github.com/MaastrichtU-Library/the-FAIR-extension/issues">issue on GitHub</a>.</dd>
+      </dl>
+    </section>
+
+    <section id="about" class="wrap">
+      <h2>About 👓</h2>
+      <p>Assessing the FAIRness of research objects has a steep learning curve, and that keeps a lot of researchers away. The FAIR extension brings the assessment to the page where you already are, so you don't need to learn an evaluation framework first.</p>
+      <p>It started with a <a href="https://www.esciencecenter.nl/fellowship-programme/">Netherlands eScience Center fellowship</a> (2022-2023). If you use it in your work, please cite the paper:</p>
+      <p class="cite">Hernandez Serrano P, Emonet V (2022) The FAIR extension: A web browser extension to evaluate Digital Object FAIRness. Research Ideas and Outcomes 8: e95006. <a href="https://doi.org/10.3897/rio.8.e95006">https://doi.org/10.3897/rio.8.e95006</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Copyright © 2022-2026 Maastricht University Library · <a href="https://github.com/MaastrichtU-Library/the-FAIR-extension/blob/main/LICENCE">Apache 2.0</a> · <a href="https://github.com/MaastrichtU-Library/the-FAIR-extension">Source on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
