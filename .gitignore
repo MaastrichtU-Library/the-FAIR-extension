@@ -1,0 +1,5 @@
+# Leftovers from the main branch (build output, dependencies, local notes)
+node_modules/
+extension/
+the-fair-extension-*.zip
+FAIR_ASSESSMENT_RESEARCH.md
