@@ -27,12 +27,18 @@ authors:
     email: f.diblen@esciencecenter.nl
     affiliation: Netherlands eScience Center
     orcid: 'https://orcid.org/0000-0002-0989-929X'
+doi: 10.5281/zenodo.8148684
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.8148684
+    description: >-
+      Zenodo DOI for all versions of the software,
+      always resolves to the latest release
   - type: doi
     value: 10.3897/rio.8.e95006
     description: >-
-      Zenodo unique identifier linked to the Github
-      repository release
+      The paper describing the FAIR extension
+      (Research Ideas and Outcomes, 2022)
 repository-code: >-
   https://github.com/MaastrichtU-Library/the-FAIR-extension
 url: >-
@@ -43,4 +49,4 @@ keywords:
   - FAIR digital objects
 license: Apache-2.0
 version: 2.0.0
-date-released: '2026-12-20'
+date-released: '2026-12-21'

@@ -1,5 +1,7 @@
 # the FAIR extension
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.8148684.svg)](https://doi.org/10.5281/zenodo.8148684)
+
 <p align="center">
 <img src="https://github.com/MaastrichtU-Library/the-FAIR-extension/blob/main/img/theFAIRextensionLogo.png" alt="logo" class="center" style="width: 50%; height: 50%"/>
 </p>
@@ -110,6 +112,7 @@ Copyright (c) 2022-2026 Maastricht University Library
 
 ### - Research Software Citation
 
+Software DOI (all versions, always the latest): [10.5281/zenodo.8148684](https://doi.org/10.5281/zenodo.8148684)  
 Machine-actionable citation file: [CITATION.cff](https://github.com/MaastrichtU-Library/the-FAIR-extension/blob/main/CITATION.cff)  
 Should you require another format for citation, you can convert it using the [cff-converter Tool](https://github.com/citation-file-format/cff-converter-python)
 
